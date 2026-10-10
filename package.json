@@ -1,0 +1,26 @@
+{
+  "name": "chess.exe",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/position.test.js tests/board-reader.test.js tests/overlay.test.js tests/move-transition.test.js tests/content-integration.test.js",
+    "vendor": "node scripts/vendor-chess.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhnandan313-pixel/chess.exe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bhnandan313-pixel/chess.exe/issues"
+  },
+  "homepage": "https://github.com/bhnandan313-pixel/chess.exe#readme",
+  "description": "",
+  "devDependencies": {
+    "chess.js": "^1.4.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1"
+  }
+}

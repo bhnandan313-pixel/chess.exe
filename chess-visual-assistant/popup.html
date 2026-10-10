@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Visual Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="header-branding">
+        <div class="header-icon">♟️</div>
+        <div>
+          <h1 class="header-title">Chess Visual Assistant</h1>
+          <p class="header-subtitle">Phase 3: Visual Highlights & Controls</p>
+        </div>
+      </div>
+      <div id="extension-badge" class="badge badge-success">Active</div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Visual Highlights Controls -->
+      <section class="card">
+        <h2 class="card-title">Visual Overlay Controls</h2>
+        
+        <div class="controls-list">
+          <!-- Master Switch -->
+          <div class="control-row master-row">
+            <div class="control-info">
+              <span class="control-label">Master Overlay</span>
+              <span class="control-hint">Toggle all visual highlights</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-master" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <!-- Check Highlight -->
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">
+                <span class="color-dot dot-red"></span> King in Check
+              </span>
+              <span class="control-hint">Red highlight on checked king</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-check" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <!-- Last Move -->
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">
+                <span class="color-dot dot-amber"></span> Last Move
+              </span>
+              <span class="control-hint">Source and destination squares</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-last-move" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <!-- Legal Responses (Analysis/Review only) -->
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">
+                <span class="color-dot dot-dual"></span> Legal Responses
+              </span>
+              <span class="control-hint">King escapes (green) & blocks/captures (blue)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-responses" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mode & Fair Play Status Banner -->
+        <div id="fair-play-banner" class="fair-play-banner banner-neutral">
+          <span class="banner-icon">🛡️</span>
+          <div class="banner-text">
+            <span id="banner-title" class="banner-title">Detecting Mode...</span>
+            <span id="banner-desc" class="banner-desc">Evaluating page context.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Board & Position Detection Status -->
+      <section class="card">
+        <h2 class="card-title">Detection & Board Status</h2>
+        
+        <div class="status-grid">
+          <div class="status-row">
+            <span class="status-label">Chess.com Page:</span>
+            <span id="page-status" class="status-value status-pending">Checking...</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Board Element:</span>
+            <span id="board-status" class="status-value status-pending">Scanning...</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Board Dimensions:</span>
+            <span id="board-bounds" class="status-value status-muted">—</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Orientation:</span>
+            <span id="board-orientation" class="status-value status-muted">—</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Position State:</span>
+            <span id="check-state" class="status-value status-muted">—</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Last Move:</span>
+            <span id="last-move-status" class="status-value status-muted">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diagnostics & Log Findings -->
+      <section class="card">
+        <div class="card-header-toggle" id="findings-toggle">
+          <h2 class="card-title">Diagnostic Details</h2>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div id="findings-content" class="findings-body collapsed">
+          <p class="finding-note" id="finding-representation">
+            Inspecting board rendering method...
+          </p>
+          <div id="error-list" class="error-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <button id="btn-redetect" class="btn btn-primary">
+        <span>🔄</span> Refresh Diagnostics
+      </button>
+      <div id="timestamp" class="timestamp">Ready</div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
